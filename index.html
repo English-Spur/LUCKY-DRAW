@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENGLISH SPUR ONLINE TRAINING ACADEMY - Live Lucky Draw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #525EA7;
+            --primary-dark: #37407a;
+            --primary-soft: rgba(82, 94, 167, 0.12);
+            --accent: #FF9A00;
+            --emerald: #10B981;
+            --danger: #EF4444;
+            --bg-top: #F1F5FF;
+            --bg-bottom: #F8FAFC;
+            --card: #FFFFFF;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+            overflow-x: hidden;
+            word-wrap: break-word;
+        }
+
+        h1, h2, h3, .time-box span, .slot-name {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        #entryGate {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #141938 0%, #273068 55%, var(--primary) 100%);
+        }
+
+        .gate-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 0.75rem;
+        }
+
+        .gate-card {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 18px;
+            padding: 1.5rem 1.2rem;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+            border-top: 4px solid var(--accent);
+        }
+
+        .gate-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .gate-brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #F8FAFC;
+            padding: 4px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .gate-brand h2 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.25;
+        }
+
+        .gate-brand small {
+            color: var(--muted);
+            font-size: 0.74rem;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .reg-window-banner {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.76rem;
+            margin-bottom: 0.9rem;
+            color: #334155;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .auth-tab {
+            padding: 8px 6px;
+            border: none;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        #drawPage {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(120deg, #161b3d 0%, var(--primary) 100%);
+            color: #FFFFFF;
+            padding: 0.9rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1 1 220px;
+        }
+
+        .brand-header img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #FFFFFF;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        header h1 span {
+            color: var(--accent);
+        }
+
+        .header-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .live-clock-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #F8FAFC;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 1.2rem auto;
+            padding: 0 0.75rem;
+        }
+
+        /* Left Profile Panel + Right Main Content Layout */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            align-items: start;
+        }
+
+        @media (min-width: 880px) {
+            .dashboard-layout {
+                grid-template-columns: 310px 1fr;
+            }
+            .left-profile-panel {
+                position: sticky;
+                top: 1.2rem;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.1rem;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1.2rem;
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #EEF2F6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .countdown-card {
+            text-align: center;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .time-box {
+            background: #1B224A;
+            color: #FFFFFF;
+            padding: 0.65rem 0.3rem;
+            border-radius: 11px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .time-box small {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #CBD5E1;
+        }
+
+        .live-stage {
+            background: linear-gradient(150deg, #161b3d 0%, #0d1026 100%);
+            color: #FFFFFF;
+            border-radius: 16px;
+            padding: 1.25rem 0.9rem;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            border: 1.5px solid rgba(255, 154, 0, 0.55);
+        }
+
+        .slot-window {
+            background: #080B19;
+            border: 2px solid var(--accent);
+            border-radius: 14px;
+            padding: 1.15rem 0.8rem;
+            max-width: 680px;
+            margin: 0.7rem auto 0 auto;
+        }
+
+        .slot-prize-tag {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .slot-name {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.3rem 0;
+            text-transform: uppercase;
+            line-height: 1.25;
+        }
+
+        .winner-highlight {
+            color: #34D399 !important;
+        }
+
+        .slot-details {
+            font-size: 0.82rem;
+            color: #CBD5E1;
+            min-height: 20px;
+            line-height: 1.45;
+        }
+
+        .bilingual-farewell-box {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1.5px solid rgba(52, 211, 153, 0.65);
+            border-radius: 12px;
+            padding: 0.95rem 0.85rem;
+            color: #ECFDF5;
+        }
+
+        .bilingual-farewell-box .bn-msg {
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1.55;
+        }
+
+        .bilingual-farewell-box .en-msg {
+            font-size: 0.78rem;
+            color: #A7F3D0;
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+        }
+
+        .profile-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.82rem;
+        }
+
+        .profile-box small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .req-status-box {
+            margin-top: 0.8rem;
+            padding: 0.7rem 0.8rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            font-size: 0.76rem;
+        }
+
+        .req-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .req-pending {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .req-approved {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .req-rejected {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        /* History Show / Hide Wrapper */
+        #historyBodyWrap {
+            display: none;
+        }
+        #historyBodyWrap.open {
+            display: block;
+        }
+
+        .btn-toggle-soft {
+            background: #F1F5F9;
+            color: var(--text);
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-toggle-soft:hover:not(:disabled) {
+            background: #E2E8F0;
+        }
+        .btn-toggle-soft:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive Compact Flip Rows (Never clips on mobile) */
+        .flip-row-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .flip-row-card {
+            background: transparent;
+            min-height: 62px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-row-inner {
+            position: relative;
+            width: 100%;
+            min-height: 62px;
+            transition: transform 0.55s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-row-card.flipped .flip-row-inner {
+            transform: rotateX(180deg);
+        }
+
+        .flip-row-front, .flip-row-back {
+            position: relative;
+            width: 100%;
+            min-height: 62px;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .flip-row-front {
+            background: #F8FAFC;
+            border: 1.5px solid var(--primary);
+            color: var(--text);
+        }
+
+        .flip-row-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(90deg, #161b3d, #273068);
+            color: #FFFFFF;
+            border: 1.5px solid var(--accent);
+            transform: rotateX(180deg);
+            font-size: 0.76rem;
+        }
+
+        .history-session-card {
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--emerald);
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem;
+            margin-bottom: 0.9rem;
+            background: #FFFFFF;
+        }
+
+        .form-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 0.86rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .form-control:disabled {
+            background: #F1F5F9;
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .all-caps {
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .phone-split-row {
+            display: grid;
+            grid-template-columns: 78px 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 0.76rem;
+            width: auto;
+        }
+
+        footer {
+            background: #141938;
+            color: #CBD5E1;
+            text-align: center;
+            padding: 1rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            left: 16px;
+            max-width: 400px;
+            margin-left: auto;
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-left: 4px solid var(--accent);
+            z-index: 4000;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .container { padding: 0 1rem; margin: 1.6rem auto; }
+            .card { padding: 1.35rem; }
+            .slot-name { font-size: 1.95rem; }
+            .time-box span { font-size: 1.55rem; }
+            .phone-split-row { grid-template-columns: 90px 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="entryGate">
+    <div class="gate-main">
+        <div class="gate-card">
+            <div class="gate-brand">
+                <img src="logo.png" alt="English Spur Logo">
+                <div>
+                    <h2>ENGLISH SPUR ONLINE TRAINING ACADEMY</h2>
+                    <small id="gateClockText">🕒 Date & Time Loading...</small>
+                </div>
+            </div>
+
+            <div class="reg-window-banner" id="regWindowStatusBox">
+                🕒 রেজিস্ট্রেশনের সময়সূচি লোড হচ্ছে...
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Login</button>
+                <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">First Time Register</button>
+            </div>
+
+            <div id="regClosedAlert" style="display:none; background:#FEF2F2; color:#991B1B; padding:10px; border-radius:10px; font-weight:700; text-align:center; font-size:0.82rem; margin-bottom:10px;">
+                🔒 এই মুহূর্তে নতুন লটারি ইভেন্টের রেজিস্ট্রেশন বন্ধ আছে।
+            </div>
+
+            <form id="loginForm" onsubmit="handleStudentLogin(event)">
+                <div class="form-group">
+                    <label>Student Code *</label>
+                    <input type="text" id="loginCode" class="form-control all-caps" placeholder="E.G. ES2026-1234" oninput="forceUpper(this)" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Country Code & 10-Digit WhatsApp Number *</label>
+                    <div class="phone-split-row">
+                        <input type="text" id="loginCc" class="form-control all-caps" value="+91" maxlength="6" oninput="forceUpper(this)" required>
+                        <input type="tel" id="loginWa" class="form-control" placeholder="10-DIGIT NUMBER" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" oninput="forceTenDigits(this)" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Login to Draw Portal</button>
+            </form>
+
+            <form id="registerForm" style="display:none;" onsubmit="handleStudentRegister(event)">
+                <div class="form-group">
+                    <label>Student Code *</label>
+                    <input type="text" id="regCode" class="form-control all-caps" placeholder="E.G. ES2026-1234" oninput="forceUpper(this)" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Country Code & 10-Digit WhatsApp Number *</label>
+                    <div class="phone-split-row">
+                        <input type="text" id="regCc" class="form-control all-caps" value="+91" maxlength="6" oninput="forceUpper(this)" required>
+                        <input type="tel" id="regWa" class="form-control" placeholder="10-DIGIT NUMBER" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" oninput="forceTenDigits(this)" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Student Name *</label>
+                    <input type="text" id="regName" class="form-control all-caps" placeholder="ENTER YOUR FULL NAME" oninput="forceUpper(this)" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Name *</label>
+                    <select id="regCourse" class="form-control all-caps" required>
+                        <option value="">-- SELECT COURSE --</option>
+                        <option value="POWER SPEAK (SPOKEN ENGLISH)">POWER SPEAK (SPOKEN ENGLISH)</option>
+                        <option value="FEARLESS ENGLISH FOR KIDS">FEARLESS ENGLISH FOR KIDS</option>
+                        <option value="KIDS GRAMMAR CHAMP">KIDS GRAMMAR CHAMP</option>
+                        <option value="READING MASTER">READING MASTER</option>
+                        <option value="BASIC COMPUTER">BASIC COMPUTER</option>
+                        <option value="GRAPHIC DESIGN WITH CANVA">GRAPHIC DESIGN WITH CANVA</option>
+                        <option value="VIBE CODING FOR KIDS">VIBE CODING FOR KIDS</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Batch Name or 1 on 1 *</label>
+                    <select id="regMode" class="form-control all-caps" onchange="toggleBatchInput()" required>
+                        <option value="">-- SELECT OPTION --</option>
+                        <option value="BATCH">BATCH</option>
+                        <option value="1 ON 1">1 ON 1</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="batchFieldWrap" style="display:none;">
+                    <label>Batch Name *</label>
+                    <input type="text" id="regBatchName" class="form-control all-caps" placeholder="ENTER BATCH NAME" oninput="forceUpper(this)">
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="regSubmitBtn">Register & Enter Portal</button>
+            </form>
+        </div>
+    </div>
+    © 2026 ENGLISH SPUR ONLINE TRAINING ACADEMY • Made by <strong>Sovan Kapri</strong>
+</div>
+
+<div id="drawPage">
+    <header>
+        <div class="brand-header">
+            <img src="logo.png" alt="English Spur Logo">
+            <div>
+                <h1>ENGLISH <span>SPUR</span> ONLINE TRAINING ACADEMY</h1>
+                <small id="headerStudentMeta" style="color:#E2E8F0; font-size:0.74rem;"></small>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="live-clock-pill" id="headerLiveClock">🕒 Loading...</span>
+            <button class="btn btn-danger btn-sm" onclick="logoutStudent()">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-layout">
+            <!-- Left Side Panel: Student Profile -->
+            <aside class="left-profile-panel">
+                <div class="card">
+                    <h2>
+                        <span>👤 আমার প্রোফাইল</span>
+                        <button type="button" class="btn-toggle-soft" id="editProfileToggleBtn" onclick="toggleProfileEdit(true)">✏️ Edit</button>
+                    </h2>
+                    <div class="profile-grid" id="myProfileGrid"></div>
+                    <div class="req-status-box" id="profileUpdateStatusBox" style="display:none;"></div>
+
+                    <!-- Inline Edit Profile Form (Visible only when logged in & Edit clicked) -->
+                    <form id="editProfileForm" style="display:none;" onsubmit="handleUpdateProfile(event)">
+                        <div class="form-group">
+                            <label>Student Code (Fixed)</label>
+                            <input type="text" id="editCode" class="form-control all-caps" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" id="editName" class="form-control all-caps" oninput="forceUpper(this)" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Country Code & 10-Digit WhatsApp *</label>
+                            <div class="phone-split-row">
+                                <input type="text" id="editCc" class="form-control all-caps" maxlength="6" oninput="forceUpper(this)" required>
+                                <input type="tel" id="editWa" class="form-control" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" oninput="forceTenDigits(this)" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Course Name *</label>
+                            <select id="editCourse" class="form-control all-caps" required>
+                                <option value="POWER SPEAK (SPOKEN ENGLISH)">POWER SPEAK (SPOKEN ENGLISH)</option>
+                                <option value="FEARLESS ENGLISH FOR KIDS">FEARLESS ENGLISH FOR KIDS</option>
+                                <option value="KIDS GRAMMAR CHAMP">KIDS GRAMMAR CHAMP</option>
+                                <option value="READING MASTER">READING MASTER</option>
+                                <option value="BASIC COMPUTER">BASIC COMPUTER</option>
+                                <option value="GRAPHIC DESIGN WITH CANVA">GRAPHIC DESIGN WITH CANVA</option>
+                                <option value="VIBE CODING FOR KIDS">VIBE CODING FOR KIDS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Batch Name or 1 on 1 *</label>
+                            <select id="editMode" class="form-control all-caps" onchange="toggleEditBatchInput()" required>
+                                <option value="BATCH">BATCH</option>
+                                <option value="1 ON 1">1 ON 1</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="editBatchFieldWrap" style="display:none;">
+                            <label>Batch Name *</label>
+                            <input type="text" id="editBatchName" class="form-control all-caps" placeholder="ENTER BATCH NAME" oninput="forceUpper(this)">
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="submit" class="btn btn-primary btn-sm" id="saveProfileBtn" style="flex:1;">Save</button>
+                            <button type="button" class="btn-toggle-soft" onclick="toggleProfileEdit(false)" style="flex:1;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Right Side Main Content -->
+            <div class="right-main-panel">
+                <div class="card countdown-card">
+                    <h2>
+                        <span>⏳ Live Lucky Draw Countdown</span>
+                        <span id="currentDateTimeLabel" style="font-size:0.74rem; color:var(--muted);"></span>
+                    </h2>
+                    <div id="drawScheduleText" style="font-size:0.8rem; color:var(--muted);"></div>
+                    <div class="timer-grid">
+                        <div class="time-box"><span id="dDays">00</span><small>Days</small></div>
+                        <div class="time-box"><span id="dHours">00</span><small>Hours</small></div>
+                        <div class="time-box"><span id="dMinutes">00</span><small>Minutes</small></div>
+                        <div class="time-box"><span id="dSeconds">00</span><small>Seconds</small></div>
+                    </div>
+                </div>
+
+                <div class="live-stage">
+                    <div style="font-size:0.76rem; font-weight:800; color:var(--accent); letter-spacing:0.8px;" id="liveEventTitle">
+                        LUCKY DRAW STAGE
+                    </div>
+
+                    <div class="slot-window" id="activeDrawBox">
+                        <div class="slot-prize-tag" id="livePrizeTag">WAITING FOR DRAW</div>
+                        <div class="slot-name" id="liveSlotName">???</div>
+                        <div class="slot-details" id="liveSlotSub">রেজিস্ট্রেশন ও ড্র শুরু হলে এখানে দেখাবে</div>
+                    </div>
+
+                    <div class="slot-window" id="completedMessageBox" style="display:none;">
+                        <div class="bilingual-farewell-box">
+                            <div class="bn-msg">
+                                🎉 লাকি ড্র-তে যাদের নাম নির্বাচিত হয়েছে তাদের অভিনন্দন। লাকি ড্র-তে অংশ নেবার জন্য সবাইকে অনেক ধন্যবাদ। বিজয়ীদের সাথে শীঘ্রই যোগাযোগ করা হবে।
+                            </div>
+                            <div class="en-msg">
+                                Congratulations to all the selected winners of the Lucky Draw! Thank you very much to everyone for participating. English Spur Management will contact the winners shortly.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>
+                        <span>🏆 Lucky Draw Result History (রো-এর ওপর ক্লিক করে Flip করো)</span>
+                        <button type="button" class="btn-toggle-soft" id="toggleHistoryBtn" onclick="toggleHistoryWindow()">Show</button>
+                    </h2>
+                    <div id="historyBodyWrap">
+                        <div id="studentHistoryContainer">
+                            <p style="color:var(--muted); font-size:0.86rem;">এখনও কোনো ইভেন্টের ড্র রেজাল্ট প্রকাশিত হয়নি।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer> © 2026 ENGLISH SPUR ONLINE TRAINING ACADEMY • Made by <strong>Sovan Kapri</strong></footer>
+</div>
+
+<div class="toast" id="toastMsg"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCnYiWpRov5P75hAN5qbZmhan-zxoB-HzU",
+        authDomain: "lucky-draw-e6fe8.firebaseapp.com",
+        projectId: "lucky-draw-e6fe8",
+        storageBucket: "lucky-draw-e6fe8.firebasestorage.app",
+        messagingSenderId: "644250546642",
+        appId: "1:644250546642:web:7b4128ac7c5bf16a61980b"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const PROFILE_REQ_STORAGE_KEY = 'es_student_profile_req';
+
+    function loadStoredProfileReq(studentDocId) {
+        try {
+            const raw = localStorage.getItem(PROFILE_REQ_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (studentDocId && parsed && parsed.studentDocId === studentDocId) {
+                return parsed;
+            }
+            return null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function saveStoredProfileReq(reqObj) {
+        try {
+            if (!reqObj) localStorage.removeItem(PROFILE_REQ_STORAGE_KEY);
+            else localStorage.setItem(PROFILE_REQ_STORAGE_KEY, JSON.stringify(reqObj));
+        } catch (_) {}
+    }
+
+    let currentStudent = JSON.parse(localStorage.getItem('es_student_session')) || null;
+    let activeTab = 'login';
+    let lastDeclaredCount = 0;
+    let lastJumbleSignature = "";
+    let historyVisible = false;
+    let isEditingProfile = false;
+    let latestProfileRequest = currentStudent ? loadStoredProfileReq(currentStudent.docId) : null;
+    let unsubscribeProfileReq = null;
+    let unsubscribeStudentDoc = null;
+
+    let eventSettings = {
+        eventId: "",
+        title: "",
+        regStartTime: "",
+        regCloseTime: "",
+        drawDateTime: "",
+        status: "IDLE",
+        paused: false,
+        pausedRemainingMs: null
+    };
+
+    let liveState = {
+        title: "",
+        currentPrizeRank: "",
+        currentJumbleName: "???",
+        currentJumbleSub: "",
+        status: "IDLE",
+        winners: []
+    };
+
+    let drawHistoryList = [];
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTickSound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.05);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    function playConfettiBlowSound() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.11);
+            gain.gain.setValueAtTime(0.22, audioCtx.currentTime + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.11 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + i * 0.11);
+            osc.stop(audioCtx.currentTime + i * 0.11 + 0.45);
+        });
+    }
+
+    function toggleHistoryWindow() {
+        historyVisible = !historyVisible;
+        const wrap = document.getElementById('historyBodyWrap');
+        const btn = document.getElementById('toggleHistoryBtn');
+        wrap.classList.toggle('open', historyVisible);
+        btn.innerText = historyVisible ? 'Hide' : 'Show';
+    }
+
+    function toUpperClean(v) {
+        return String(v || '').trim().toUpperCase();
+    }
+
+    function forceUpper(el) {
+        el.value = el.value.toUpperCase();
+    }
+
+    function forceTenDigits(el) {
+        el.value = el.value.replace(/\D/g, '').slice(0, 10);
+    }
+
+    function cleanCc(cc) {
+        let c = toUpperClean(cc || '+91');
+        if (!c.startsWith('+')) c = '+' + c;
+        return c;
+    }
+
+    function maskCode(code, ownCode = '') {
+        const c = toUpperClean(code);
+        if (!c) return "******";
+        if (ownCode && c === toUpperClean(ownCode)) return c;
+        if (c.length <= 4) return c[0] + "***";
+        return c.slice(0, 2) + "******" + c.slice(-2);
+    }
+
+    function maskWa(wa, cc = '+91') {
+        const digits = String(wa || '').replace(/\D/g, '');
+        if (digits.length < 4) return `${cleanCc(cc)} ******`;
+        return `${cleanCc(cc)} ${digits.slice(0, 2)}******${digits.slice(-2)}`;
+    }
+
+    function fmtDateTime(iso) {
+        if (!iso) return "Not Set";
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function updateLiveClock() {
+        const nowText = new Date().toLocaleString('en-IN', {
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        const gateClock = document.getElementById('gateClockText');
+        const hdrClock = document.getElementById('headerLiveClock');
+        const subClock = document.getElementById('currentDateTimeLabel');
+        if (gateClock) gateClock.innerText = `🕒 ${nowText}`;
+        if (hdrClock) hdrClock.innerText = `🕒 ${nowText}`;
+        if (subClock) subClock.innerText = nowText;
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toastMsg');
+        t.innerText = msg;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 3400);
+    }
+
+    function isRegistrationOpenNow() {
+        if (!eventSettings.eventId || eventSettings.status === "COMPLETED") return false;
+        if (!eventSettings.regStartTime || !eventSettings.regCloseTime) return false;
+        const now = Date.now();
+        const sMs = new Date(eventSettings.regStartTime).getTime();
+        const cMs = new Date(eventSettings.regCloseTime).getTime();
+        return now >= sMs && now < cMs;
+    }
+
+    function switchAuthTab(tab) {
+        activeTab = tab;
+        document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+        document.getElementById('tabRegisterBtn').classList.toggle('active', tab === 'register');
+        renderGateState();
+    }
+
+    function toggleBatchInput() {
+        const mode = toUpperClean(document.getElementById('regMode').value);
+        const wrap = document.getElementById('batchFieldWrap');
+        const inp = document.getElementById('regBatchName');
+        if (mode === 'BATCH') {
+            wrap.style.display = 'block';
+            inp.setAttribute('required', 'required');
+        } else {
+            wrap.style.display = 'none';
+            inp.removeAttribute('required');
+            inp.value = '';
+        }
+    }
+
+    // ================= Profile Edit & Lock Logic =================
+    function hasBlockingPendingRequest() {
+        return Boolean(latestProfileRequest && String(latestProfileRequest.status || '').toLowerCase() === 'pending');
+    }
+
+    function syncEditButtonLockState() {
+        const editBtn = document.getElementById('editProfileToggleBtn');
+        if (!editBtn) return;
+        const blocked = hasBlockingPendingRequest();
+        editBtn.disabled = blocked;
+        editBtn.title = blocked
+            ? "আগের প্রোফাইল আপডেট রিকোয়েস্টটি Pending আছে। Approve বা Delete না হওয়া পর্যন্ত নতুন Edit করা যাবে না।"
+            : "Edit Profile";
+    }
+
+    function toggleEditBatchInput() {
+        const mode = toUpperClean(document.getElementById('editMode').value);
+        const wrap = document.getElementById('editBatchFieldWrap');
+        const inp = document.getElementById('editBatchName');
+        if (mode === 'BATCH') {
+            wrap.style.display = 'block';
+            inp.setAttribute('required', 'required');
+        } else {
+            wrap.style.display = 'none';
+            inp.removeAttribute('required');
+            inp.value = '';
+        }
+    }
+
+    function toggleProfileEdit(editing) {
+        if (!currentStudent) return;
+        if (editing && hasBlockingPendingRequest()) {
+            return alert("তোমার আগের প্রোফাইল আপডেট রিকোয়েস্টটি এখনও Pending আছে। অ্যাডমিন Approve না করা বা রিকোয়েস্ট Delete না করা পর্যন্ত নতুন Edit করা যাবে না।");
+        }
+        isEditingProfile = editing;
+        const grid = document.getElementById('myProfileGrid');
+        const form = document.getElementById('editProfileForm');
+        const editBtn = document.getElementById('editProfileToggleBtn');
+
+        if (editing) {
+            document.getElementById('editCode').value = toUpperClean(currentStudent.studentCode);
+            document.getElementById('editName').value = toUpperClean(currentStudent.name);
+            document.getElementById('editCc').value = cleanCc(currentStudent.countryCode);
+            document.getElementById('editWa').value = String(currentStudent.whatsapp || '').replace(/\D/g, '').slice(0, 10);
+
+            const courseSel = document.getElementById('editCourse');
+            const curCourse = toUpperClean(currentStudent.course);
+            if (![...courseSel.options].some(o => o.value === curCourse) && curCourse) {
+                const opt = document.createElement('option');
+                opt.value = curCourse;
+                opt.textContent = curCourse;
+                courseSel.appendChild(opt);
+            }
+            courseSel.value = curCourse;
+
+            const curMode = toUpperClean(currentStudent.mode) === '1 ON 1' ? '1 ON 1' : 'BATCH';
+            document.getElementById('editMode').value = curMode;
+            document.getElementById('editBatchName').value =
+                curMode === 'BATCH' ? toUpperClean(currentStudent.batchName || String(currentStudent.batchOrMode || '').replace(/^BATCH:\s*/i, '')) : '';
+            toggleEditBatchInput();
+
+            grid.style.display = 'none';
+            form.style.display = 'block';
+            editBtn.style.display = 'none';
+        } else {
+            grid.style.display = 'grid';
+            form.style.display = 'none';
+            editBtn.style.display = 'inline-block';
+            syncEditButtonLockState();
+        }
+    }
+
+    function clearResolvedProfileRequestStatus() {
+        latestProfileRequest = null;
+        saveStoredProfileReq(null);
+        renderProfileUpdateStatus();
+        syncEditButtonLockState();
+    }
+
+    function applyFreshStudentData(docId, freshData) {
+        currentStudent = { docId, ...freshData };
+        localStorage.setItem('es_student_session', JSON.stringify(currentStudent));
+
+        if (!latestProfileRequest) {
+            latestProfileRequest = loadStoredProfileReq(docId);
+        }
+
+        if (latestProfileRequest && String(latestProfileRequest.status || '').toLowerCase() === 'pending') {
+            const matchedApproved =
+                toUpperClean(freshData.name) === toUpperClean(latestProfileRequest.name) &&
+                cleanCc(freshData.countryCode) === cleanCc(latestProfileRequest.countryCode) &&
+                String(freshData.whatsapp || '') === String(latestProfileRequest.whatsapp || '') &&
+                toUpperClean(freshData.course) === toUpperClean(latestProfileRequest.course) &&
+                toUpperClean(freshData.batchOrMode) === toUpperClean(latestProfileRequest.batchOrMode);
+
+            if (matchedApproved) {
+                latestProfileRequest = { ...latestProfileRequest, status: 'approved', approvedAtMs: Date.now() };
+                saveStoredProfileReq(latestProfileRequest);
+            }
+        }
+    }
+
+    async function refreshStudentApprovalStatusNow() {
+        if (!currentStudent || !currentStudent.docId) return;
+        try {
+            const snap = await db.collection('students').doc(currentStudent.docId).get();
+            if (snap.exists) {
+                const prevStatus = latestProfileRequest ? latestProfileRequest.status : null;
+                applyFreshStudentData(snap.id, snap.data());
+                renderAll();
+                if (prevStatus === 'pending' && latestProfileRequest && latestProfileRequest.status === 'approved') {
+                    showToast("🎉 অ্যাডমিন প্রোফাইল আপডেট Approved করেছে!");
+                } else {
+                    showToast("🔄 প্রোফাইল স্ট্যাটাস রিফ্রেশ হয়েছে");
+                }
+            }
+        } catch (err) {
+            alert("স্ট্যাটাস রিফ্রেশ করা যায়নি: " + err.message);
+        }
+    }
+
+    function attachStudentListeners() {
+        if (unsubscribeProfileReq) {
+            unsubscribeProfileReq();
+            unsubscribeProfileReq = null;
+        }
+        if (unsubscribeStudentDoc) {
+            unsubscribeStudentDoc();
+            unsubscribeStudentDoc = null;
+        }
+
+        if (!currentStudent || !currentStudent.docId) {
+            latestProfileRequest = null;
+            renderProfileUpdateStatus();
+            return;
+        }
+
+        latestProfileRequest = loadStoredProfileReq(currentStudent.docId);
+        renderProfileUpdateStatus();
+        syncEditButtonLockState();
+
+        unsubscribeStudentDoc = db.collection('students').doc(currentStudent.docId).onSnapshot((snap) => {
+            if (snap.exists && currentStudent) {
+                const prevStatus = latestProfileRequest ? latestProfileRequest.status : null;
+                applyFreshStudentData(snap.id, snap.data());
+                renderAll();
+                if (prevStatus === 'pending' && latestProfileRequest && latestProfileRequest.status === 'approved') {
+                    showToast("🎉 অ্যাডমিন প্রোফাইল আপডেট Approved করেছে!");
+                }
+            }
+        }, () => {});
+
+        unsubscribeProfileReq = db.collection('profileUpdateRequests')
+            .where('studentDocId', '==', currentStudent.docId)
+            .onSnapshot((snap) => {
+                const list = [];
+                snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+                list.sort((a, b) => Number(b.requestedAtMs || 0) - Number(a.requestedAtMs || 0));
+                if (list.length > 0) {
+                    latestProfileRequest = list[0];
+                    saveStoredProfileReq(latestProfileRequest);
+                    renderProfileUpdateStatus();
+                    syncEditButtonLockState();
+                } else if (latestProfileRequest && latestProfileRequest.status === 'pending') {
+                    latestProfileRequest = null;
+                    saveStoredProfileReq(null);
+                    renderProfileUpdateStatus();
+                    syncEditButtonLockState();
+                }
+            }, () => {});
+    }
+
+    function renderProfileUpdateStatus() {
+        const box = document.getElementById('profileUpdateStatusBox');
+        if (!box) return;
+        if (!currentStudent || !latestProfileRequest) {
+            box.style.display = 'none';
+            box.innerHTML = '';
+            return;
+        }
+
+        const st = String(latestProfileRequest.status || 'pending').toLowerCase();
+        let badgeClass = 'req-pending';
+        let statusLabel = 'Pending';
+        let noteText = 'অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে। অনুমোদন বা ডিলিট না হওয়া পর্যন্ত নতুন Edit করা যাবে না।';
+        let actionHtml = `<div style="margin-top:6px;"><button type="button" class="btn-toggle-soft" onclick="refreshStudentApprovalStatusNow()">🔄 Check Status</button></div>`;
+
+        if (st === 'approved') {
+            badgeClass = 'req-approved';
+            statusLabel = 'Approved';
+            noteText = 'অ্যাডমিন প্রোফাইল আপডেট অনুমোদন করেছে। এখন চাইলে নতুন করে Edit করতে পারবে।';
+            actionHtml = `<div style="margin-top:6px;"><button type="button" class="btn-toggle-soft" onclick="clearResolvedProfileRequestStatus()">Delete / Clear Status</button></div>`;
+        } else if (st === 'rejected') {
+            badgeClass = 'req-rejected';
+            statusLabel = 'Rejected';
+            noteText = 'এই প্রোফাইল আপডেট রিকোয়েস্টটি বাতিল করা হয়েছে।';
+            actionHtml = `<div style="margin-top:6px;"><button type="button" class="btn-toggle-soft" onclick="clearResolvedProfileRequestStatus()">Delete / Clear Status</button></div>`;
+        }
+
+        box.style.display = 'block';
+        box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                <strong style="color:#334155;">Profile Update Status</strong>
+                <span class="req-badge ${badgeClass}">${statusLabel}</span>
+            </div>
+            <div style="color:var(--muted);">${noteText}</div>
+            <div style="color:#334155; margin-top:4px; font-weight:600;">
+                ${toUpperClean(latestProfileRequest.name)} • ${toUpperClean(latestProfileRequest.course)} • ${toUpperClean(latestProfileRequest.batchOrMode)}
+            </div>
+            ${actionHtml}
+        `;
+    }
+
+    async function handleUpdateProfile(e) {
+        e.preventDefault();
+        if (!currentStudent || !currentStudent.docId) return;
+        if (hasBlockingPendingRequest()) {
+            return alert("তোমার আগের প্রোফাইল আপডেট রিকোয়েস্টটি এখনও Pending আছে। অনুমোদন বা ডিলিট না হওয়া পর্যন্ত নতুন রিকোয়েস্ট পাঠানো যাবে না।");
+        }
+
+        const name = toUpperClean(document.getElementById('editName').value);
+        const countryCode = cleanCc(document.getElementById('editCc').value);
+        const whatsapp = document.getElementById('editWa').value.replace(/\D/g, '');
+        const course = toUpperClean(document.getElementById('editCourse').value);
+        const mode = toUpperClean(document.getElementById('editMode').value);
+        const batchName = toUpperClean(document.getElementById('editBatchName').value);
+        const batchOrMode = mode === 'BATCH' ? `BATCH: ${batchName}` : '1 ON 1';
+
+        if (whatsapp.length !== 10) return alert("WhatsApp নম্বর ঠিক 10 digit হতে হবে।");
+
+        const btn = document.getElementById('saveProfileBtn');
+        btn.disabled = true;
+        btn.innerText = "Sending...";
+
+        const reqId = `REQ_${currentStudent.docId}_${Date.now()}`;
+        const requestPayload = {
+            reqId,
+            studentDocId: currentStudent.docId,
+            studentCode: toUpperClean(currentStudent.studentCode),
+            oldName: toUpperClean(currentStudent.name),
+            oldWhatsapp: `${cleanCc(currentStudent.countryCode)} ${currentStudent.whatsapp}`,
+            oldCourse: toUpperClean(currentStudent.course),
+            oldBatchOrMode: toUpperClean(currentStudent.batchOrMode),
+            name,
+            countryCode,
+            whatsapp,
+            course,
+            mode,
+            batchName: mode === 'BATCH' ? batchName : '1 ON 1',
+            batchOrMode,
+            status: 'pending',
+            requestedAtMs: Date.now()
+        };
+
+        try {
+            await db.collection('profileUpdateRequests').doc(reqId).set(requestPayload);
+            latestProfileRequest = requestPayload;
+            saveStoredProfileReq(requestPayload);
+            toggleProfileEdit(false);
+            renderProfileUpdateStatus();
+            syncEditButtonLockState();
+            showToast("📩 প্রোফাইল আপডেটের অনুরোধ অ্যাডমিনের কাছে পাঠানো হয়েছে। অনুমোদন পেলে আপডেট হবে।");
+        } catch (err) {
+            alert("রিকোয়েস্ট পাঠানো যায়নি: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Save";
+        }
+    }
+
+    function renderGateState() {
+        const regOpen = isRegistrationOpenNow();
+        const box = document.getElementById('regWindowStatusBox');
+        const alertBox = document.getElementById('regClosedAlert');
+        const loginForm = document.getElementById('loginForm');
+        const regForm = document.getElementById('registerForm');
+
+        if (eventSettings.eventId && eventSettings.status !== "COMPLETED") {
+            box.innerHTML = `
+                <strong>📌 Event: ${toUpperClean(eventSettings.title)}</strong><br>
+                🟢 Reg Start: ${fmtDateTime(eventSettings.regStartTime)} • 🔴 Reg Close: ${fmtDateTime(eventSettings.regCloseTime)}
+            `;
+        } else {
+            box.innerHTML = `🕒 বর্তমানে কোনো নতুন লটারি ইভেন্টের রেজিস্ট্রেশন চালু নেই।`;
+        }
+
+        if (activeTab === 'login') {
+            loginForm.style.display = 'block';
+            regForm.style.display = 'none';
+            alertBox.style.display = 'none';
+        } else {
+            loginForm.style.display = 'none';
+            regForm.style.display = regOpen ? 'block' : 'none';
+            alertBox.style.display = regOpen ? 'none' : 'block';
+        }
+    }
+
+    async function handleStudentLogin(e) {
+        e.preventDefault();
+        const code = toUpperClean(document.getElementById('loginCode').value);
+        const cc = cleanCc(document.getElementById('loginCc').value);
+        const wa = document.getElementById('loginWa').value.replace(/\D/g, '');
+
+        if (wa.length !== 10) return alert("WhatsApp নম্বর ঠিক 10 digit হতে হবে।");
+
+        const snap = await db.collection('students').where('studentCode', '==', code).get();
+        let matched = null;
+        snap.forEach(doc => {
+            const data = doc.data();
+            if (String(data.whatsapp) === wa && cleanCc(data.countryCode) === cc) {
+                matched = { docId: doc.id, ...data };
+            }
+        });
+
+        if (!matched) {
+            return alert("Student Code, Country Code বা 10-digit WhatsApp নম্বর মেলেনি।");
+        }
+
+        currentStudent = matched;
+        localStorage.setItem('es_student_session', JSON.stringify(currentStudent));
+        document.getElementById('loginForm').reset();
+        document.getElementById('loginCc').value = '+91';
+        attachStudentListeners();
+        renderAll();
+        showToast(`✅ স্বাগতম ${matched.name}!`);
+    }
+
+    async function handleStudentRegister(e) {
+        e.preventDefault();
+        if (!isRegistrationOpenNow()) {
+            return alert("এই মুহূর্তে রেজিস্ট্রেশন বন্ধ আছে। নির্ধারিত সময়ের মধ্যে রেজিস্ট্রেশন করতে হবে।");
+        }
+
+        const studentCode = toUpperClean(document.getElementById('regCode').value);
+        const countryCode = cleanCc(document.getElementById('regCc').value);
+        const whatsapp = document.getElementById('regWa').value.replace(/\D/g, '');
+        const name = toUpperClean(document.getElementById('regName').value);
+        const course = toUpperClean(document.getElementById('regCourse').value);
+        const mode = toUpperClean(document.getElementById('regMode').value);
+        const batchName = toUpperClean(document.getElementById('regBatchName').value);
+        const batchOrMode = mode === 'BATCH' ? `BATCH: ${batchName}` : '1 ON 1';
+
+        if (whatsapp.length !== 10) return alert("WhatsApp নম্বর ঠিক 10 digit হতে হবে।");
+
+        const existing = await db.collection('students').where('studentCode', '==', studentCode).get();
+        if (!existing.empty) {
+            return alert(`Student Code "${studentCode}" ইতিমধ্যে রেজিস্টার করা আছে। Login ট্যাব থেকে লগইন করো।`);
+        }
+
+        const docId = `${eventSettings.eventId || 'GEN'}_${studentCode}_${Date.now()}`;
+        const studentObj = {
+            eventId: eventSettings.eventId || '',
+            studentCode,
+            countryCode,
+            whatsapp,
+            name,
+            course,
+            mode,
+            batchName: mode === 'BATCH' ? batchName : '1 ON 1',
+            batchOrMode,
+            createdAtMs: Date.now()
+        };
+
+        try {
+            await db.collection('students').doc(docId).set(studentObj);
+            currentStudent = { docId, ...studentObj };
+            localStorage.setItem('es_student_session', JSON.stringify(currentStudent));
+            document.getElementById('registerForm').reset();
+            document.getElementById('regCc').value = '+91';
+            toggleBatchInput();
+            attachStudentListeners();
+            renderAll();
+            showToast(`🎉 রেজিস্ট্রেশন সফল হয়েছে, ${name}!`);
+        } catch (err) {
+            alert("রেজিস্ট্রেশন ব্যর্থ হয়েছে: " + err.message);
+        }
+    }
+
+    function logoutStudent() {
+        currentStudent = null;
+        isEditingProfile = false;
+        latestProfileRequest = null;
+        saveStoredProfileReq(null);
+        if (unsubscribeProfileReq) {
+            unsubscribeProfileReq();
+            unsubscribeProfileReq = null;
+        }
+        if (unsubscribeStudentDoc) {
+            unsubscribeStudentDoc();
+            unsubscribeStudentDoc = null;
+        }
+        localStorage.removeItem('es_student_session');
+        switchAuthTab('login');
+        renderAll();
+    }
+
+    db.collection('settings').doc('activeEvent').onSnapshot((snap) => {
+        if (snap.exists) {
+            eventSettings = { ...eventSettings, ...snap.data() };
+        }
+        renderGateState();
+        renderLiveStage();
+        updateCountdown();
+    });
+
+    db.collection('luckyDrawState').doc('current').onSnapshot((snap) => {
+        if (snap.exists) {
+            liveState = { ...liveState, ...snap.data() };
+            renderLiveStage();
+        }
+    });
+
+    db.collection('drawResults').orderBy('completedAt', 'desc').onSnapshot((snap) => {
+        drawHistoryList = [];
+        snap.forEach(doc => drawHistoryList.push({ id: doc.id, ...doc.data() }));
+        renderHistoryCards();
+    });
+
+    function renderLiveStage() {
+        const ownCode = currentStudent ? toUpperClean(currentStudent.studentCode) : '';
+        const activeBox = document.getElementById('activeDrawBox');
+        const msgBox = document.getElementById('completedMessageBox');
+        const isDrawEnded = eventSettings.status === "COMPLETED" || liveState.status === "COMPLETED";
+
+        document.getElementById('liveEventTitle').innerText =
+            liveState.title ? `EVENT • ${toUpperClean(liveState.title)}` : "LUCKY DRAW STAGE";
+
+        if (isDrawEnded) {
+            lastDeclaredCount = 0;
+            activeBox.style.display = 'none';
+            msgBox.style.display = 'block';
+            return;
+        }
+
+        activeBox.style.display = 'block';
+        msgBox.style.display = 'none';
+
+        if (liveState.status === "RUNNING") {
+            const jSig = `${liveState.currentPrizeRank}_${liveState.currentJumbleName}`;
+            if (jSig !== lastJumbleSignature) {
+                lastJumbleSignature = jSig;
+                playTickSound();
+            }
+            document.getElementById('livePrizeTag').innerText = `🎲 DRAWING: ${toUpperClean(liveState.currentPrizeRank)}`;
+            const nameEl = document.getElementById('liveSlotName');
+            nameEl.classList.remove('winner-highlight');
+            nameEl.innerText = toUpperClean(liveState.currentJumbleName || '???');
+            document.getElementById('liveSlotSub').innerText = toUpperClean(liveState.currentJumbleSub || '');
+        } else if (Array.isArray(liveState.winners) && liveState.winners.length > 0) {
+            const latest = liveState.winners[liveState.winners.length - 1];
+            document.getElementById('livePrizeTag').innerText = `🎉 ${toUpperClean(latest.rank)} WINNER DECLARED 🎉`;
+            const nameEl = document.getElementById('liveSlotName');
+            nameEl.classList.add('winner-highlight');
+            nameEl.innerText = `🏆 ${toUpperClean(latest.name)} 🏆`;
+            document.getElementById('liveSlotSub').innerText =
+                `CODE: ${maskCode(latest.studentCode, ownCode)} • ${toUpperClean(latest.batchOrMode)} • GIFT: ${toUpperClean(latest.gift)}`;
+
+            if (liveState.winners.length > lastDeclaredCount) {
+                lastDeclaredCount = liveState.winners.length;
+                playConfettiBlowSound();
+                confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 } });
+                setTimeout(() => {
+                    confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } });
+                    confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } });
+                }, 250);
+            }
+        } else {
+            lastDeclaredCount = 0;
+            document.getElementById('livePrizeTag').innerText = "WAITING FOR LIVE DRAW";
+            const nameEl = document.getElementById('liveSlotName');
+            nameEl.classList.remove('winner-highlight');
+            nameEl.innerText = "???";
+            document.getElementById('liveSlotSub').innerText = "নতুন ড্র শুরু হলে এখানে রিয়েল-টাইমে দেখাবে";
+        }
+    }
+
+    function renderHistoryCards() {
+        const ownCode = currentStudent ? toUpperClean(currentStudent.studentCode) : '';
+        const box = document.getElementById('studentHistoryContainer');
+
+        if (drawHistoryList.length === 0) {
+            box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">এখনও কোনো ইভেন্টের ড্র রেজাল্ট প্রকাশিত হয়নি।</p>`;
+            return;
+        }
+
+        box.innerHTML = drawHistoryList.map(ev => `
+            <div class="history-session-card">
+                <div style="margin-bottom:0.5rem;">
+                    <strong style="font-size:0.92rem; color:var(--primary);">🏆 ${toUpperClean(ev.title)}</strong>
+                    <div style="font-size:0.74rem; color:var(--muted);">
+                        ${fmtDateTime(ev.completedAt)}
+                    </div>
+                </div>
+                <div class="flip-row-list">
+                    ${(ev.winners || []).map(w => `
+                        <div class="flip-row-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-row-inner">
+                                <div class="flip-row-front">
+                                    <span><strong style="color:var(--accent);">🏅 ${toUpperClean(w.rank)}</strong> • <strong>🏆 ${toUpperClean(w.name)}</strong></span>
+                                    <span style="font-size:0.72rem; color:var(--muted);">👆 Click to Flip</span>
+                                </div>
+                                <div class="flip-row-back">
+                                    <span><strong>${toUpperClean(w.rank)}</strong> • ${toUpperClean(w.name)} • ${maskCode(w.studentCode, ownCode)} • ${toUpperClean(w.batchOrMode)} • ${maskWa(w.whatsapp)}</span>
+                                    <span style="color:#34D399; font-weight:800;">🎁 ${toUpperClean(w.gift)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateCountdown() {
+        const label = document.getElementById('drawScheduleText');
+        if (!eventSettings.eventId || !eventSettings.drawDateTime || eventSettings.status === "COMPLETED") {
+            label.innerText = "Scheduled Draw: No Active Draw";
+            document.getElementById('dDays').innerText = "00";
+            document.getElementById('dHours').innerText = "00";
+            document.getElementById('dMinutes').innerText = "00";
+            document.getElementById('dSeconds').innerText = "00";
+            return;
+        }
+
+        const now = Date.now();
+        const diff = eventSettings.paused
+            ? Number(eventSettings.pausedRemainingMs || 0)
+            : (new Date(eventSettings.drawDateTime).getTime() - now);
+
+        label.innerText = `Event: ${toUpperClean(eventSettings.title)} • Draw Time: ${fmtDateTime(eventSettings.drawDateTime)} ${eventSettings.paused ? '(PAUSED)' : ''}`;
+
+        if (diff <= 0) {
+            document.getElementById('dDays').innerText = "00";
+            document.getElementById('dHours').innerText = "00";
+            document.getElementById('dMinutes').innerText = "00";
+            document.getElementById('dSeconds').innerText = "00";
+            return;
+        }
+
+        document.getElementById('dDays').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        document.getElementById('dHours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        document.getElementById('dMinutes').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+        document.getElementById('dSeconds').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    function renderAll() {
+        renderGateState();
+        if (currentStudent) {
+            document.getElementById('entryGate').style.display = 'none';
+            document.getElementById('drawPage').style.display = 'flex';
+            document.getElementById('headerStudentMeta').innerText =
+                `STUDENT: ${toUpperClean(currentStudent.name)} (${toUpperClean(currentStudent.studentCode)})`;
+
+            document.getElementById('myProfileGrid').innerHTML = `
+                <div class="profile-box"><small>Student Name</small><strong>${toUpperClean(currentStudent.name)}</strong></div>
+                <div class="profile-box"><small>Student Code</small><strong>${toUpperClean(currentStudent.studentCode)}</strong></div>
+                <div class="profile-box"><small>Course</small><strong>${toUpperClean(currentStudent.course)}</strong></div>
+                <div class="profile-box"><small>Batch / 1 on 1</small><strong>${toUpperClean(currentStudent.batchOrMode)}</strong></div>
+                <div class="profile-box"><small>WhatsApp</small><strong>${cleanCc(currentStudent.countryCode)} ${currentStudent.whatsapp}</strong></div>
+            `;
+            if (!isEditingProfile) {
+                document.getElementById('myProfileGrid').style.display = 'grid';
+                document.getElementById('editProfileForm').style.display = 'none';
+                document.getElementById('editProfileToggleBtn').style.display = 'inline-block';
+            }
+            renderProfileUpdateStatus();
+            syncEditButtonLockState();
+        } else {
+            document.getElementById('entryGate').style.display = 'flex';
+            document.getElementById('drawPage').style.display = 'none';
+        }
+        renderHistoryCards();
+    }
+
+    updateLiveClock();
+    attachStudentListeners();
+    renderAll();
+    updateCountdown();
+    setInterval(() => {
+        updateLiveClock();
+        renderGateState();
+        updateCountdown();
+    }, 1000);
+</script>
+</body>
+</html>
